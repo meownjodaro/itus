@@ -13,6 +13,8 @@
 4. Run the Python script for TUS 2019 from your command-line and enter the folder path when prompted  
 5. Provided there are no unexpected issues the script will execute, process your data, and spit out processed (and usable) datasets—each one accompanied by a spreadsheet containing the list of columns in the dataset & a brief description of said columns. Execution time should be around 7-8 minutes minimum
 
+Please note that at the moment the Level 5 output is exactly one observation short compared to the official data.
+
 The processed Level 5 data[^1] will form the core of your analysis and is at the slot-and-individual level i.e. each row or entry represents one ‘time slot’ in which the activities performed by an individual and related data are recorded. Use the *huid* variable to pull household-level data (from Levels 1 and 3\) and *puid* for individual-level data (from Levels 2 and 4\) to complement your analysis with additional variables.
 
 

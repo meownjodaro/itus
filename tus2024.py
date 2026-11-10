@@ -7,12 +7,12 @@ import hashlib
 import os
 
 try:
-    print('checking if required libraries are installed...')
+    print('(=◉ᆽ◉=) :: checking if required libraries are installed...')
     import pandas as pd
     import numpy as np
-    print('required libraries present!')
+    print('(=◉ᆽ◉=) :: required libraries present!')
 except ImportError as errd:
-    print(f'Error -> {errd}')
+    print(f'(=◉ᆽ◉=) :: Error -> {errd}')
     sys.exit()
 
 
@@ -70,7 +70,16 @@ def gen_puid(df, fsu_col='fsu', hh_col='houshold_nmbr', member_col='hhmember_nmb
     """
     return (df[fsu_col].astype(str) + 
             df[hh_col].astype(str).str.zfill(2) + 
-            df[member_col].astype(str).str.zfill(2))
+            df[member_col].astype('Int64').astype(str).str.zfill(2))
+
+def mod_nssregion(df, nssregcol='nssregion'):
+    
+    return df[nssregcol].str.zfill(3)
+
+def mod_fodsubregion(df, fodcol='fodsubregion'):
+    "Processes the FOD Sub-Region variable by converting all integer / float values to a 4 digit string and keeps string or alphanumeric values as-is"
+
+    return df[fodcol].str.zfill(4)
 
 # Generate hashes from files
 # Source - https://stackoverflow.com/a/3431838
@@ -83,8 +92,9 @@ def dfcheck(df):
 
 # %%
 # Code block to take in TUS 2024 file location, read the files, and check files hashes
+print('(=◉ᆽ◉=) :: please enter folder location here:')
 
-filelocation = Path(input(prompt="please enter folder location here:"))
+filelocation = Path(input())
 
 try:
     rawhh = pd.read_stata(filelocation/"tus106HH.dta")
@@ -92,22 +102,22 @@ try:
     rawdates = pd.read_csv(filelocation/"TUS24DOS_DDMMYYYY.TXT", header=None)
 
     if dfcheck(rawhh)=='07d501794a3c7f6fd7f8dababd871df2e18e4f0a' and dfcheck(rawper)=='2d8b6007b312af3b76514e90a256cf219fe1484a' and dfcheck(rawdates)=='a5224b6b0013de2b281379a0a3b9859c4419e67b':
-        print('files look good...')
+        print('(=◉ᆽ◉=) :: files look good...')
         rawdates.columns = ['datestring']
 
     else:
-        print('files do not look good! please download the files again and do not edit them!')
+        print('(=◉ᆽ◉=) :: files do not look good! please download the files again and do not edit them!')
         sys.exit()
 
 except Exception as errd: 
-    print(f'failed to read files: {errd}')
+    print(f'(=◉ᆽ◉=) :: failed to read files: {errd}')
     sys.exit()
 
 
 # %%
 # Code block to process household level data and dates
 
-print("starting to process data...")
+print("(=◉ᆽ◉=) :: starting to process data...")
 
 # Creating an empty dataframe and assigning columns from the household level data to it
 #region
@@ -169,15 +179,27 @@ nhhdata = pd.merge(nhhdata, rawdates[['datejoiner', 'dateofsurvey']], on='datejo
 
 del rawdates
 
-# Creating any relevant variables
+# Assigning the columns datatypes
 #region
-nhhdata['huid'] = gen_huid(nhhdata)
+for col in ['infmnt_resp_code', 'sub_casualtycode', 'relig', 'castegrp', 'landpossd', 'primsrc_cookng', 'primsrc_lgtng', 'type_washgfclth', 'type_swpngfflr', 'type_dwlng', 'type_strctrdwlng', 'any5yrplusneedspzcare', '5yrplusspzcareavlbl']:
+    nhhdata.loc[nhhdata[col] == '', col] = np.nan
+
+nhhdata = nhhdata.astype({'sch_id':'str', 'fsu':'float', 'sch':'float', 'survey_yr':'float', 'sector':'float', 'nssregion':'float', 'district':'float', 'stratum':'float', 'substratum':'float', 'subround':'float', 'fodsubregion':'float', 'houshold_nmbr':'float', 'informant_srlno':'float', 'infmnt_resp_code':'float', 'srvy_code':'float', 'sub_casualtycode':'float', 'hhsize':'Int64', 'relig':'float', 'castegrp':'float', 'landpossd':'float', 'A_usualmnexp':'Int64', 'B_impvalmnhomstck':'Int64', 'C_impvalmninknd':'Int64', 'D_annuexponcloth':'Int64', 'E_annuexpondurbls':'Int64', 'A+B+C+(D+E/12)_mnthlyexp':'Int64', 'primsrc_cookng':'float', 'primsrc_lgtng':'float', 'type_washgfclth':'float', 'type_swpngfflr':'float', 'type_dwlng':'float', 'type_strctrdwlng':'float', 'any5yrplusneedspzcare':'float', '5yrplusspzcareavlbl':'float', 'dateofsurvey':'str', 'canvasstime':'Int64', 'nsc':'Int64', 'mult':'Int64'}).astype({'fsu':'Int64', 'sch':'Int64', 'survey_yr':'Int64', 'sector':'Int64', 'nssregion':'Int64', 'district':'Int64', 'stratum':'Int64', 'substratum':'Int64', 'subround':'Int64', 'fodsubregion':'Int64', 'houshold_nmbr':'Int64', 'informant_srlno':'Int64', 'infmnt_resp_code':'Int64', 'srvy_code':'Int64', 'sub_casualtycode':'Int64', 'relig':'Int64', 'castegrp':'Int64', 'landpossd':'Int64', 'primsrc_cookng':'Int64', 'primsrc_lgtng':'Int64', 'type_washgfclth':'Int64', 'type_swpngfflr':'Int64', 'type_dwlng':'Int64', 'type_strctrdwlng':'Int64', 'any5yrplusneedspzcare':'Int64', '5yrplusspzcareavlbl':'Int64'}).astype({'fsu':'str', 'sch':'str', 'survey_yr':'str', 'sector':'str', 'nssregion':'str', 'district':'str', 'stratum':'str', 'substratum':'str', 'subround':'str', 'fodsubregion':'str', 'houshold_nmbr':'str', 'informant_srlno':'str', 'infmnt_resp_code':'str', 'srvy_code':'str', 'sub_casualtycode':'str', 'relig':'str', 'castegrp':'str', 'landpossd':'str', 'primsrc_cookng':'str', 'primsrc_lgtng':'str', 'type_washgfclth':'str', 'type_swpngfflr':'str', 'type_dwlng':'str', 'type_strctrdwlng':'str', 'any5yrplusneedspzcare':'str', '5yrplusspzcareavlbl':'str'})
 
 #endregion
 
-nhhdata = nhhdata[['huid', 'sch_id', 'fsu', 'sch', 'survey_yr', 'sector', 'nssregion', 'district', 'stratum', 'substratum', 'subround', 'fodsubregion', 'houshold_nmbr', 'informant_srlno', 'infmnt_resp_code', 'srvy_code', 'sub_casualtycode', 'hhsize', 'relig', 'castegrp', 'landpossd', 'A_usualmnexp', 'B_impvalmnhomstck', 'C_impvalmninknd', 'D_annuexponcloth', 'E_annuexpondurbls', 'A+B+C+(D+E/12)_mnthlyexp', 'primsrc_cookng', 'primsrc_lgtng', 'type_washgfclth', 'type_swpngfflr', 'type_dwlng', 'type_strctrdwlng', 'any5yrplusneedspzcare', '5yrplusspzcareavlbl', 'dateofsurvey', 'canvasstime', 'nsc', 'mult']]
+# Creating / modifying any relevant variables
+#region
+nhhdata['huid'] = gen_huid(nhhdata)
 
-print("dataset 1/2 done")
+nhhdata['nssregion'] = mod_nssregion(nhhdata)
+
+nhhdata['fodsubregion'] = mod_fodsubregion(nhhdata)
+#endregion
+
+nhhdata = nhhdata[['huid', 'sch_id', 'fsu', 'sch', 'survey_yr', 'sector', 'nssregion', 'district', 'stratum', 'substratum', 'subround', 'fodsubregion', 'houshold_nmbr', 'informant_srlno', 'infmnt_resp_code', 'srvy_code', 'sub_casualtycode', 'dateofsurvey', 'hhsize', 'relig', 'castegrp', 'landpossd', 'A_usualmnexp', 'B_impvalmnhomstck', 'C_impvalmninknd', 'D_annuexponcloth', 'E_annuexpondurbls', 'A+B+C+(D+E/12)_mnthlyexp', 'primsrc_cookng', 'primsrc_lgtng', 'type_washgfclth', 'type_swpngfflr', 'type_dwlng', 'type_strctrdwlng', 'any5yrplusneedspzcare', '5yrplusspzcareavlbl', 'canvasstime', 'nsc', 'mult']]
+
+print("(=◉ᆽ◉=) :: dataset 1/2 done")
 
 
 # %%
@@ -209,7 +231,7 @@ nppdata['upa_code'] = rawper['Principal_Activity_Status']
 nppdata['nic2008code'] = rawper['NIC_Industry_Code']
 # nppdata['hhmember_nmbr'] = rawper['Member_Serial_No'] # removed as it is repeated
 # nppdata['age'] = rawper['Member_Age'] # removed as it is repeated
-nppdata['informnt_srlnmbr'] = rawper['Informant_Serial_No']
+nppdata['informant_srlno'] = rawper['Informant_Serial_No']
 nppdata['informnt_sex'] = rawper['Informant_Gender']
 nppdata['dayofweek'] = rawper['Day_of_Week']
 nppdata['typeofday'] = rawper['Type_of_Day']
@@ -233,12 +255,24 @@ nppdata['mult'] = rawper['MULT']
 
 del rawper
 
-# Creating any relevant variables
+# Assigning the columns datatypes
+#region
+for col in ['upa_code', 'nic2008code', 'informant_srlno', 'informnt_sex', 'dayofweek', 'typeofday', 'mbr_resp_code', 'time_from', 'time_to', 'wthr_multactvty', 'wthr_simltnactvty', 'actvtycode', 'wthr_majoractvty', 'actvtylocation', 'paidornot', 'entrptype']:
+    nppdata.loc[nppdata[col] == '', col] = np.nan
+
+nppdata = nppdata.astype({'sch_id':'str', 'fsu':'float', 'sch':'float', 'survey_yr':'float', 'sector':'float', 'nssregion':'float', 'district':'float', 'stratum':'float', 'substratum':'float', 'subround':'float', 'fodsubregion':'float', 'houshold_nmbr':'float', 'hhmember_nmbr':'float', 'relationtohead':'float', 'sex':'float', 'age':'Int64', 'maritalstatus':'float', 'max_edu':'float', 'upa_code':'float', 'nic2008code':'float', 'informant_srlno':'float', 'informnt_sex':'float', 'dayofweek':'float', 'typeofday':'float', 'mbr_resp_code':'float', 'time_from':'str', 'time_to':'str', 'wthr_multactvty':'float', 'wthr_simltnactvty':'float', 'actvtycode':'float', 'wthr_majoractvty':'float', 'actvtylocation':'float', 'paidornot':'float', 'entrptype':'float', 'nsc':'Int64', 'mult':'Int64'}).astype({'fsu':'Int64', 'sch':'Int64', 'survey_yr':'Int64', 'sector':'Int64', 'nssregion':'Int64', 'district':'Int64', 'stratum':'Int64', 'substratum':'Int64', 'subround':'Int64', 'fodsubregion':'Int64', 'houshold_nmbr':'Int64', 'hhmember_nmbr':'Int64', 'relationtohead':'Int64', 'sex':'Int64', 'maritalstatus':'Int64', 'max_edu':'Int64', 'upa_code':'Int64', 'nic2008code':'Int64', 'informant_srlno':'Int64', 'informnt_sex':'Int64', 'dayofweek':'Int64', 'typeofday':'Int64', 'mbr_resp_code':'Int64', 'wthr_multactvty':'Int64', 'wthr_simltnactvty':'Int64', 'actvtycode':'Int64', 'wthr_majoractvty':'Int64', 'actvtylocation':'Int64', 'paidornot':'Int64', 'entrptype':'Int64'}).astype({'fsu':'str', 'sch':'str', 'survey_yr':'str', 'sector':'str', 'nssregion':'str', 'district':'str', 'stratum':'str', 'substratum':'str', 'subround':'str', 'fodsubregion':'str', 'houshold_nmbr':'str', 'hhmember_nmbr':'str', 'relationtohead':'str', 'sex':'str', 'maritalstatus':'str', 'max_edu':'str', 'upa_code':'str', 'nic2008code':'str', 'informant_srlno':'str', 'informnt_sex':'str', 'dayofweek':'str', 'typeofday':'str', 'mbr_resp_code':'str', 'wthr_multactvty':'str', 'wthr_simltnactvty':'str', 'actvtycode':'str', 'wthr_majoractvty':'str', 'actvtylocation':'str', 'paidornot':'str', 'entrptype':'str'})
+
+#endregion
+
+# Creating / modifying any relevant variables
 #region
 nppdata['huid'] = gen_huid(nppdata)
 
 nppdata['puid'] = gen_puid(nppdata)
 
+nppdata['nssregion'] = mod_nssregion(nppdata)
+
+nppdata['fodsubregion'] = mod_fodsubregion(nppdata)
 #endregion
 
 # Making the dataframe wide from long and adding a custom duration column
@@ -247,7 +281,9 @@ nppdata['helper'] = nppdata['puid'] + '-' + nppdata['time_from'] + '-' + nppdata
 
 nppdata['activity_idx'] = nppdata.groupby('helper').cumcount() + 1
 
-widenppdata = nppdata[['helper', 'activity_idx', 'actvtycode', 'wthr_majoractvty', 'actvtylocation', 'paidornot', 'entrptype']].pivot(
+nppdata['activity_idx'] = nppdata['activity_idx'].astype('Int64')
+
+widenppdata = nppdata.loc[nppdata['activity_idx'].notna(), ['helper', 'activity_idx', 'actvtycode', 'wthr_majoractvty', 'actvtylocation', 'paidornot', 'entrptype']].pivot(
     index=['helper'],
     columns='activity_idx',
     values=['actvtycode', 'wthr_majoractvty', 'actvtylocation', 'paidornot', 'entrptype']
@@ -257,7 +293,7 @@ widenppdata.columns = [f'{i}_{j}' for i, j in widenppdata.columns]
 
 widenppdata = widenppdata.reset_index()
 
-widenppdata = pd.merge(widenppdata, nppdata[['huid', 'puid', 'sch_id', 'fsu', 'sch', 'survey_yr', 'sector', 'nssregion', 'district', 'stratum', 'substratum', 'subround', 'fodsubregion', 'houshold_nmbr', 'hhmember_nmbr', 'relationtohead', 'sex', 'age', 'maritalstatus', 'max_edu', 'upa_code', 'nic2008code', 'informnt_srlnmbr', 'informnt_sex', 'dayofweek', 'typeofday', 'mbr_resp_code', 'time_from', 'time_to', 'wthr_multactvty', 'wthr_simltnactvty', 'nsc', 'mult', 'helper']].drop_duplicates(subset=['helper']), on='helper')
+widenppdata = pd.merge(nppdata[['huid', 'puid', 'sch_id', 'fsu', 'sch', 'survey_yr', 'sector', 'nssregion', 'district', 'stratum', 'substratum', 'subround', 'fodsubregion', 'houshold_nmbr', 'hhmember_nmbr', 'relationtohead', 'sex', 'age', 'maritalstatus', 'max_edu', 'upa_code', 'nic2008code', 'informant_srlno', 'informnt_sex', 'dayofweek', 'typeofday', 'mbr_resp_code', 'time_from', 'time_to', 'wthr_multactvty', 'wthr_simltnactvty', 'nsc', 'mult', 'helper']].drop_duplicates(subset=['helper']), widenppdata, how='left', on='helper')
 
 widenppdata['activity_duration'] = getduration(widenppdata)
 
@@ -265,31 +301,9 @@ widenppdata['activity_duration'] = getduration(widenppdata)
 
 del nppdata
 
-widenppdata = widenppdata[['huid', 'puid', 'sch_id', 'fsu', 'sch', 'survey_yr', 'sector', 'nssregion', 'district', 'stratum', 'substratum', 'subround', 'fodsubregion', 'houshold_nmbr', 'hhmember_nmbr', 'relationtohead', 'sex', 'age', 'maritalstatus', 'max_edu', 'upa_code', 'nic2008code', 'informnt_srlnmbr', 'informnt_sex', 'dayofweek', 'typeofday', 'mbr_resp_code', 'time_from', 'time_to', 'activity_duration', 'wthr_multactvty', 'wthr_simltnactvty', 'actvtycode_1', 'actvtycode_2', 'actvtycode_3', 'wthr_majoractvty_1', 'wthr_majoractvty_2', 'wthr_majoractvty_3', 'actvtylocation_1', 'actvtylocation_2', 'actvtylocation_3', 'paidornot_1', 'paidornot_2', 'paidornot_3', 'entrptype_1', 'entrptype_2', 'entrptype_3', 'nsc', 'mult']]
+widenppdata = widenppdata[['huid', 'puid', 'sch_id', 'fsu', 'sch', 'survey_yr', 'sector', 'nssregion', 'district', 'stratum', 'substratum', 'subround', 'fodsubregion', 'houshold_nmbr', 'hhmember_nmbr', 'relationtohead', 'sex', 'age', 'maritalstatus', 'max_edu', 'upa_code', 'nic2008code', 'informant_srlno', 'informnt_sex', 'dayofweek', 'typeofday', 'mbr_resp_code', 'time_from', 'time_to', 'activity_duration', 'wthr_multactvty', 'wthr_simltnactvty', 'actvtycode_1', 'actvtycode_2', 'actvtycode_3', 'wthr_majoractvty_1', 'wthr_majoractvty_2', 'wthr_majoractvty_3', 'actvtylocation_1', 'actvtylocation_2', 'actvtylocation_3', 'paidornot_1', 'paidornot_2', 'paidornot_3', 'entrptype_1', 'entrptype_2', 'entrptype_3', 'nsc', 'mult']]
 
-print("dataset 2/2 done")
-
-
-# %%
-# Code block for columndetails
-
-print("starting to process column details...")
-
-# Household level data
-shortvarnameshh = ['huid', 'sch_id', 'fsu', 'sch', 'survey_yr', 'sector', 'nssregion', 'district', 'stratum', 'substratum', 'subround', 'fodsubregion', 'houshold_nmbr', 'informant_srlno', 'infmnt_resp_code', 'srvy_code', 'sub_casualtycode', 'hhsize', 'relig', 'castegrp', 'landpossd', 'A_usualmnexp', 'B_impvalmnhomstck', 'C_impvalmninknd', 'D_annuexponcloth', 'E_annuexpondurbls', 'A+B+C+(D+E/12)_mnthlyexp', 'primsrc_cookng', 'primsrc_lgtng', 'type_washgfclth', 'type_swpngfflr', 'type_dwlng', 'type_strctrdwlng', 'any5yrplusneedspzcare', '5yrplusspzcareavlbl', 'dateofsurvey', 'canvasstime', 'nsc', 'mult']
-
-longvarnameshh = ['unique id for the household, not part of original data, derived from fsu+household number', 'schedule id', 'first stage sampling unit (fsu) code', 'schedule', 'survey year', 'whether urban or rural region', 'nss region, first 2 digits represent state and last one represents sub-region in state; for state codes refer to documentation with opencity or microdata', 'code for district, common integer pool (dist 1 of state 1 coded 1, dist 1 of state 2 coded 1 etc) so combine with state code to create unique district codes', 'stratum', 'sub-stratum', 'subround', 'nss field operations division sub-region', 'serial number of household surveyed', 'serial number of the informant', 'informant response code', 'survey code', 'substitution / casualty code', 'size of the household', 'religious affiliation of the household', 'caste or social group affiliation of the household', 'land possessed as on survey date', 'usual consumer expenditure in a month for household purposes out of purchase (a)', 'imputed value of usual consumption in a month from home grown stock (b)', 'imputed value of usual consumption in a month from wages in kind, free collection, gifts, etc (c)', 'expenditure on purchase of items like clothing, footwear etc. during last 365 days (d); not designation of item D changed from durables in 2019 data to clothes in 2024 i.e this data ', 'expenditure on purchase of household durable during last 365 days (e); note this is a new item added to house durable goods exp which was moved from item d in 2019 data to item e in 2025 i.e this data', 'usual monthly consumer expenditure: [a+b+c+(d+6/12)]; note that for 2024 i.e this data monthly exp may increase due to addition of clothes exp so refer to survey documentation of 2019 to see if clothes exp was captured in existing item blocks or not', 'primary energy source for cooking', 'primary energy source for lighting', 'type of washing of clothes', 'type of sweeping of floor', 'whether dwelling owned, rented, no dwelling or other', 'type of structure of dwelling unit', 'if there is a 5 (or 5+) year old who needs special care; note that this splits and partly changes the 2019 equivalent variable <if there is member of age 5 years and above needing special care but no care giver is available>', 'is there any care giver available among the household members for caring of the 5 (or 5+) year old; note that this splits and partly changes the 2019 equivalent variable <if there is member of age 5 years and above needing special care but no care giver is available>', 'date of survey; note date of dispatch variable not there in 2024 public data', 'time to canvass (minutes)', 'nsc', 'mult']
-
-columndetailhh = pd.DataFrame({'variable_name':shortvarnameshh, 'variable_describe':longvarnameshh})
-
-# Person level data
-shortvarnamespp = ['huid', 'puid', 'sch_id', 'fsu', 'sch', 'survey_yr', 'sector', 'nssregion', 'district', 'stratum', 'substratum', 'subround', 'fodsubregion', 'houshold_nmbr', 'hhmember_nmbr', 'relationtohead', 'sex', 'age', 'maritalstatus', 'max_edu', 'upa_code', 'nic2008code', 'informnt_srlnmbr', 'informnt_sex', 'dayofweek', 'typeofday', 'mbr_resp_code', 'time_from', 'time_to', 'activity_duration', 'wthr_multactvty', 'wthr_simltnactvty', 'actvtycode_1', 'actvtycode_2', 'actvtycode_3', 'wthr_majoractvty_1', 'wthr_majoractvty_2', 'wthr_majoractvty_3', 'actvtylocation_1', 'actvtylocation_2', 'actvtylocation_3', 'paidornot_1', 'paidornot_2', 'paidornot_3', 'entrptype_1', 'entrptype_2', 'entrptype_3', 'nsc', 'mult']
-
-longvarnamespp = ['unique id for the household, not part of original data, derived from fsu+household number', 'unique id for the member of the household, not part of original data, derived from fsu+household number+household member number', 'schedule id', 'first stage sampling unit (fsu) code', 'schedule', 'survey year', 'whether urban or rural region', 'nss region, first 2 digits represent state and last one represents sub-region in state; for state codes refer to documentation with opencity or microdata', 'code for district, common integer pool (dist 1 of state 1 coded 1, dist 1 of state 2 coded 1 etc) so combine with state code to create unique district codes', 'stratum', 'sub-stratum', 'subround', 'nss field operations division sub-region', 'serial number of household surveyed', 'serial number of member of the household surveyed', 'relation of member to household head', 'sex of member', 'age of member', 'marital status of member', 'highest education of member', 'usual principal activity status of member', 'industry of work of member as per national industrial classification code 2008', 'serial number of the informant', 'sex of the informant', 'day of the week (day before the date of the interview)', 'type of day, regular or not', 'response code for member', 'start time of activity', 'end time of activity', 'duration of activity in minutes NOT PART OF ORIGINAL DATA calcd using time from and time to vars', 'whether multiple activities performed', 'whether multiple activities performed simultaneously', 'activity code for activity #1', 'activity code for activity #2', 'activity code for activity #3', 'whether activity #1 was major activity among the activities in time slot', 'whether activity #2 was major activity among the activities in time slot', 'whether activity #3 was major activity among the activities in time slot', 'location of activity #1', 'location of activity #2', 'location of activity #3', 'whether payment was given for activity #1', 'whether payment was given for activity #2', 'whether payment was given for activity #3', 'type of enterprise for which activity #1 was performed', 'type of enterprise for which activity #2 was performed', 'type of enterprise for which activity #3 was performed', 'nsc', 'mult']
-
-columndetailpp = pd.DataFrame({'variable_name':shortvarnamespp, 'variable_describe':longvarnamespp})
-
-print("column details processed")
+print("(=◉ᆽ◉=) :: dataset 2/2 done")
 
 
 # %%
@@ -297,17 +311,15 @@ print("column details processed")
 
 try:
     os.mkdir(filelocation/'Processed TUS 2024 files')
-    print('creating folder and saving files...')
+    print('(=◉ᆽ◉=) :: creating folder and saving files...')
     nhhdata.to_csv(filelocation/'Processed TUS 2024 files'/'householdleveldata.csv', index=False)
     widenppdata.to_csv(filelocation/'Processed TUS 2024 files'/'personleveldata.csv', index=False)
-    columndetailhh.to_csv(filelocation/'Processed TUS 2024 files'/'columndetail_hhdata.csv', index=False)
-    columndetailpp.to_csv(filelocation/'Processed TUS 2024 files'/'columndetail_psndata.csv', index=False)
-    print('all done!')
+    print('(=◉ᆽ◉=) :: all done!')
 except PermissionError:
-    print('permission denied by system to create folder to save files')
+    print('(=◉ᆽ◉=) :: permission denied by system to create folder to save files')
     sys.exit()
 except Exception as e:
-    print(f'an error occurred while saving output: {e}')
+    print(f'(=◉ᆽ◉=) :: an error occurred while saving output: {e}')
     sys.exit()
 
 
