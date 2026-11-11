@@ -11,7 +11,7 @@
 2. Download the *Level 1*, *Level 2*, *Level 3*, *Level 4*, *Level 5 Part 1*, *Level 5 Part 2*, and *Level 5 Part 3* CSVs / zipped CSVs  
 3. Unzip any files that are zipped, move all of them to a new folder, and copy the folder path  
 4. Run the Python script for TUS 2019 from your command-line and enter the folder path when prompted  
-5. Provided there are no unexpected issues the script will execute, process your data, and spit out processed (and usable) datasets—each one accompanied by a spreadsheet containing the list of columns in the dataset & a brief description of said columns. Execution time should be around 7-8 minutes minimum
+5. Provided there are no unexpected issues the script will execute, process your data, and spit out processed (and usable) datasets. Execution time should be around 7-8 minutes minimum
 
 Please note that at the moment the Level 5 output is exactly one observation short compared to the official data.
 
@@ -30,7 +30,7 @@ The processed Level 5 data[^1] will form the core of your analysis and is at the
    6. Create a new folder somewhere on your device and export the datasets as STATA 7 files. Note that this may take some time and interrupting the export midway will result in partially exported files  
 3. Unzip *Date of Survey\_TUS2024(which has the household level file structure)* and move *TUS24DOS\_DDMMYYYY.txt* to wherever you’ve exported *tus106PER.dta* and *tus106HH.dta* to
 4. Copy the path of the folder containing your exported datasets & text file, run the Python script for TUS 2024 from your command-line, and enter the folder path when prompted  
-5. Provided there are no unexpected issues the script will execute, process your data, and spit out processed datasets—each one accompanied by a spreadsheet containing the list of columns in the dataset & a brief description of said columns. Execution time should be around 10-11 minutes minimum
+5. Provided there are no unexpected issues the script will execute, process your data, and spit out processed datasets. Execution time should be around 10-11 minutes minimum
 
 Unlike 2019 data, 2024 TUS data is present in only two files. Household level data records all data collected at the household level while person level data[^2] records all data at the slot-and-individual level i.e. each row or entry represents one ‘time slot’ in which information about the individual (e.g. their age or sex) as well as the activities performed by said individual and related data are recorded. Please note that since individual-level data is condensed to a single dataset, it contains data on both household members for whom time-use data was collected and for whom it was not, the latter having only a single observation and blank values in the time-use related variables.
 
