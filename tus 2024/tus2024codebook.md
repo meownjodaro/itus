@@ -34,7 +34,7 @@
 |  |  | 2 | Members were away from home |
 |  |  | 3 | Informant was non-cooperative |
 |  |  | 9 | Other |
-| dateofsurvey | \[Original\] Date on which the survey was conducted in numeric DD-MM-YYYY format without any separators. NOTE: There is some ambiguity as to whether this represents the date of interview for the time use schedule. Cross-verifying it by extracting day of week from this and comparing it against the day of week recorded as per the time use schedule does show a \>90% match, lending some credibility to the fact that this might represent date of interview. WARNING: Some software may auto-interpret this variable as dates and change the display format | – | – |
+| dateofsurvey | \[Original\] Date on which the survey was conducted in numeric DD-MM-YYYY format. NOTE: There is some ambiguity as to whether this represents the date of interview for the time use schedule. Cross-verifying it by extracting day of week from this and comparing it against the day of week recorded as per the time use schedule does show a \>90% match, lending some credibility to the fact that this might represent date of interview. WARNING: Some software may auto-interpret this variable as dates and change the display format | – | – |
 | hhsize | \[Original\] Size of the household | – | – |
 | relig | \[Original\] Religious affiliation of the household | 1 | Hinduism |
 |  |  | 2 | Islam |
@@ -101,12 +101,13 @@
 |  |  | 2 | No |
 | 5yrplusspzcareavlbl | \[Original\] Is there any caregiver available among the household members for caring for the 5 (or 5+) year old with special care needs—if ‘Yes’ to any5yrplusneedspzcare. NOTE: This splits and partly changes the 2019 equivalent variable \<if there is member of age 5 years and above needing special care but no care giver is available\> | 1 | Yes |
 |  |  | 2 | No |
-|  |  |  |  |
 | canvasstime | \[Original\] Time (in minutes) it took to canvass | – | – |
 | nsc | \[Original\] NSC | – | – |
 | mult | \[Original\] Multiplier used to help generate estimates like state-wise averages | – | – |
+
 <br>
 <br>
+
 # **Person-level data**
 
 | Variable name | Description | Value labels | Value descriptions |

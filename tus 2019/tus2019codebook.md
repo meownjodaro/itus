@@ -35,8 +35,8 @@
 |  |  | 2 | Members were away from home |
 |  |  | 3 | Informant was non-cooperative |
 |  |  | 9 | Other |
-| dateofsurvey | \[Original\] Date on which the survey was conducted in numeric DDMMYY format without any separators. NOTE: There is some ambiguity as to whether this represents the date of interview for the time use schedule. Cross-verifying it by extracting day of week from this and comparing it against the day of week recorded as per the time use schedule does show a \>90% match, lending some credibility to the fact that this might represent date of interview. WARNING: Since there are no separators used, some software may read this as numeric values and remove leading zero from some dates making them 5-digits long instead of 6-digits long | – | – |
-| dateofdispatch | \[Original\] Date on which the survey was dispatched in numeric DDMMYY format without any separators. WARNING: Since there are no separators used, some software may read this as numeric values and remove leading zero from some dates making them 5-digits long instead of 6-digits long | – | – |
+| dateofsurvey | \[Original\] Date on which the survey was conducted in DD-MM-YYYY format. NOTE: There is some ambiguity as to whether this represents the date of interview for the time use schedule. Cross-verifying it by extracting day of week from this and comparing it against the day of week recorded as per the time use schedule does show a \>90% match, lending some credibility to the fact that this might represent date of interview. WARNING: Some software may auto-interpret this variable as dates and change the display format | – | – |
+| dateofdispatch | \[Original\] Date on which the survey was dispatched in DD-MM-YYYY format. WARNING: Some software may auto-interpret this variable as dates and change the display format | – | – |
 | canvasstime | \[Original\] Time (in minutes) it took to canvass | – | – |
 | noofinvestigators | \[Original\] No. of investigators in the team | – | – |
 | rmrksinblock7 | \[Original\] Surveyor remarks from block 7 of the questionnaire | – | – |
@@ -45,8 +45,10 @@
 | rmrkselsewhere2 | \[Original\] Additional surveyor remarks from elsewhere in the questionnaire | – | – |
 | nsc | \[Original\] NSC | – | – |
 | mult | \[Original\] Multiplier used to help generate estimates like state-wise averages | – | – |
+
 <br>
 <br>
+
 # **Level 2 (person level)**
 
 | Variable name | Description | Value labels | Value descriptions |
@@ -115,8 +117,10 @@
 | nic2008code | \[Original\] Division-level National Industrial Classification (NIC) 2008 codes (excluding 98\) | – | – |
 | nsc | \[Original\] NSC | – | – |
 | mult | \[Original\] Multiplier used to help generate estimates like state-wise averages | – | – |
+
 <br>
 <br>
+
 # **Level 3 (household level)**
 
 | Variable name | Description | Value labels | Value descriptions |
@@ -202,8 +206,10 @@
 |  |  | 2 | No |
 | nsc | \[Original\] NSC | – | – |
 | mult | \[Original\] Multiplier used to help generate estimates like state-wise averages | – | – |
+
 <br>
 <br>
+
 # **Level 4 (person level)**
 
 | Variable name | Description | Value labels | Value descriptions |
@@ -246,8 +252,10 @@
 |  |  | 2 | Non-cooperative |
 | nsc | \[Original\] NSC | – | – |
 | mult | \[Original\] Multiplier used to help generate estimates like state-wise averages | – | – |
+
 <br>
 <br>
+
 # **Level 5 (time-slot level)**
 
 | Variable name | Description | Value labels | Value descriptions |

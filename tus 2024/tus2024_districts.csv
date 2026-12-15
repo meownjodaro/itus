@@ -1,0 +1,745 @@
+district_code ,district_name
+35-1,Nicobar
+35-2,North & Middle Andaman
+35-3,South Andaman
+28-1,Srikakulam
+28-2,Vizianagaram
+28-3,Visakhapatnam
+28-4,East Godavari
+28-5,West Godavari
+28-20,Alluri Sitharama Raju
+28-21,Anakapalli
+28-22,Dr. Br Ambedkar Konaseema
+28-23,Eluru
+28-24,Kakinada
+28-25,Parvathipuram Manyam
+28-6,Krishna
+28-7,Guntur
+28-8,Prakasam
+28-9,Sri Potti Sriramulu Nellore
+28-14,Palnadu
+28-15,Bapatla
+28-26,Ntr
+28-16,Tirupathi
+28-10,Y.S.R. (Cuddapah)
+28-11,Kurnool
+28-12,Ananthapuramu
+28-13,Chittoor
+28-17,Annamayya
+28-18,Nandyal
+28-19,Sri Satya Sai
+12-1,Tawang
+12-2,West Kameng
+12-3,East Kameng
+12-4,Papum Pare
+12-5,Upper Subansiri
+12-6,West Siang
+12-7,East Siang
+12-8,Upper Siang
+12-9,Changlang
+12-10,Tirap
+12-11,Lower Subansiri
+12-12,Kurung Kumey
+12-13,Dibang Valley
+12-14,Lower Dibang Valley
+12-15,Lohit
+12-16,ANJAW
+12-17,Lepa Rada
+12-18,Namsai
+12-19,Longding
+12-20,Siang
+12-21,Lower Siang
+12-22,Shi Yomi
+18-8,Lakhimpur
+18-9,Dhemaji
+18-10,Tinsukia
+18-11,Dibrugarh
+18-12,Sivasagar
+18-13,Jorhat
+18-14,Golaghat
+18-30,Charaideo
+18-33,Majuli
+18-1,Kokrajhar
+18-2,Dhubri
+18-3,Goalpara
+18-4,Barpeta
+18-20,Bongaigaon
+18-21,Chirang
+18-22,Kamrup
+18-23,Kamrup Metropolitan
+18-24,Nalbari
+18-25,Baksa
+18-31,South Salmara Mankachar
+18-15,Karbi Anglong
+18-16,Dima Hasao
+18-17,Cachar
+18-18,Karimganj
+18-19,Hailakandi
+18-29,West karbi Anglong
+18-5,Morigaon
+18-6,Nagaon
+18-7,Sonitpur
+18-26,Darrang
+18-27,Udalguri
+18-28,Hojai
+18-32,Biswanath
+10-1,Pashchim Champaran
+10-2,Purba Champaran
+10-3,Sheohar
+10-4,Sitamarhi
+10-5,Madhubani
+10-6,Supaul
+10-7,Araria
+10-8,Kishanganj
+10-9,Purnia
+10-10,Katihar
+10-11,Madhepura
+10-12,Saharsa
+10-13,Darbhanga
+10-14,Muzaffarpur
+10-15,Gopalganj
+10-16,Siwan
+10-17,Saran
+10-18,Vaishali
+10-19,Samastipur
+10-20,Begusarai
+10-21,Khagaria
+10-22,Bhagalpur
+10-23,Banka
+10-24,Munger
+10-25,Lakhisarai
+10-26,Sheikhpura
+10-27,Nalanda
+10-28,Patna
+10-29,Bhojpur
+10-30,Buxar
+10-31,Kaimur (Bhabua)
+10-32,Rohtas
+10-33,Aurangabad
+10-34,Gaya
+10-35,Nawada
+10-36,Jamui
+10-37,Jehanabad
+10-38,Arwal
+4-1,Chandigarh
+22-1,Korea
+22-2,Surguja
+22-26,Surajpur
+22-27,Balrampur-Ramanujganj
+22-3,Jashpur
+22-4,Raigarh
+22-5,Korba
+22-6,Janjgir-Champa
+22-7,Bilaspur
+22-8,Kabeerdham
+22-9,Rajnandgaon
+22-10,Durg
+22-11,Raipur
+22-12,Mahasamund
+22-13,Dhamtari
+22-19,Balodabazar-Bhatapara
+22-20,Gariyaband
+22-23,Bemetara
+22-24,Balod
+22-25,Mungeli
+22-14,Uttar Bastar Kanker
+22-15,Bastar
+22-16,Narayanpur
+22-17,Dakshin Bastar Dantewada
+22-18,Bijapur
+22-21,Kondagaon
+22-22,Sukma
+25-1,Diu
+25-2,Daman
+25-3,Dadra   & Nagar Haveli
+7-1,North West
+7-2,North
+7-3,North East
+7-4,East
+7-5,New Delhi
+7-6,Central
+7-7,West
+7-8,South West
+7-9,South
+7-10,Shahdara
+7-11,South East
+30-1,North Goa
+30-2,South Goa
+24-17,Panch Mahals
+24-18,Dohad
+24-19,Vadodara
+24-20,Narmada
+24-21,Bharuch
+24-22,Dang
+24-23,Navsari
+24-24,Valsad
+24-25,Surat
+24-26,Tapi
+24-29,Chhota Udepur
+24-32,Mahisagar
+24-4,Mahesana
+24-5,Sabar Kantha
+24-6,Gandhinagar
+24-7,Ahmadabad
+24-15,Anand
+24-16,Kheda
+24-27,Arvalli
+24-2,Banas Kantha
+24-3,Patan
+24-1,Kachchh
+24-8,Surendranagar
+24-9,Rajkot
+24-10,Jamnagar
+24-11,Porbandar
+24-12,Junagadh
+24-13,Amreli
+24-14,Bhavnagar
+24-28,Botad
+24-30,Devbhumi Dwarka
+24-31,Gir Somnath
+24-33,Morbi
+6-1,Panchkula
+6-2,Ambala
+6-3,Yamunanagar
+6-4,Kurukshetra
+6-5,Kaithal
+6-6,Karnal
+6-7,Panipat
+6-8,Sonipat
+6-14,Rohtak
+6-15,Jhajjar
+6-18,Gurugram
+6-19,Nuh (Mewat)
+6-20,Faridabad
+6-21,Palwal
+6-9,Jind
+6-10,Fatehabad
+6-11,Sirsa
+6-12,Hisar
+6-13,Bhiwani
+6-16,Mahendragarh
+6-17,Rewari
+6-22,Charkhi Dadri
+2-2,Kangra
+2-4,Kullu
+2-5,Mandi
+2-6,Hamirpur
+2-7,Una
+2-1,Chamba
+2-3,Lahul & Spiti
+2-8,Bilaspur
+2-9,Solan
+2-10,Sirmaur
+2-11,Shimla
+2-12,Kinnaur
+1-7,Kathua
+1-21,Jammu
+1-22,Samba
+1-5,Poonch
+1-6,Rajouri
+1-16,Doda
+1-17,Ramban
+1-18,Kishtwar
+1-19,Udhampur
+1-20,Reasi
+1-1,Kupwara
+1-2,Budgam
+1-8,Baramulla
+1-9,Bandipore
+1-10,Srinagar
+1-11,Ganderbal
+1-12,Pulwama
+1-13,Shopian
+1-14,Anantnag
+1-15,Kulgam
+20-1,Garhwa
+20-11,Lohardaga
+20-12,Purbi Singhbhum
+20-13,Palamu
+20-14,Latehar
+20-19,Ranchi
+20-20,Khunti
+20-21,Gumla
+20-22,Simdega
+20-23,Pashchimi Singhbhum
+20-24,Saraikela-Kharsawan
+20-2,Chatra
+20-3,Koderma
+20-4,Giridih
+20-5,Deoghar
+20-6,Godda
+20-7,Sahibganj
+20-8,Pakur
+20-9,Dhanbad
+20-10,Bokaro
+20-15,Hazaribagh
+20-16,Ramgarh
+20-17,Dumka
+20-18,Jamtara
+29-9,Uttara Kannada
+29-15,Udupi
+29-21,Dakshina Kannada
+29-14,Shivamogga
+29-16,Chikkamagaluru
+29-20,Hassan
+29-22,Kodagu
+29-17,Tumakuru
+29-18,Bengaluru (Urban)
+29-19,Mandya
+29-23,Mysuru
+29-24,Chamarajanagar
+29-27,Kolar
+29-28,Chikkaballapura
+29-29,Bengaluru (Rural)
+29-30,Ramanagara
+29-1,Belagavi
+29-2,Bagalkote
+29-3,Bijapur
+29-4,Bidar
+29-5,Raichur
+29-6,Koppal
+29-7,Gadag
+29-8,Dharwad
+29-10,Haveri
+29-11,Ballari
+29-12,Chitradurga
+29-13,Davanagere
+29-25,Kalaburagi
+29-26,Yadgir
+29-31,Vijayanagara
+32-1,Kasaragod
+32-2,Kannur
+32-3,Wayanad
+32-4,Kozhikode
+32-5,Malappuram
+32-6,Palakkad
+32-7,Thrissur
+32-8,Ernakulam
+32-9,Idukki
+32-10,Kottayam
+32-11,Alappuzha
+32-12,Pathanamthitta
+32-13,Kollam
+32-14,Thiruvananthapuram
+37-1,Leh
+37-2,Kargil
+31-1,Lakshadweep
+23-7,Tikamgarh
+23-8,Chhatarpur
+23-9,Panna
+23-12,Satna
+23-13,Rewa
+23-14,Umaria
+23-43,Shahdol
+23-44,Anuppur
+23-45,Sidhi
+23-46,Singrauli
+23-51,Niwari
+23-10,Sagar
+23-11,Damoh
+23-26,Vidisha
+23-27,Bhopal
+23-28,Sehore
+23-29,Raisen
+23-15,Neemuch
+23-16,Mandsaur
+23-17,Ratlam
+23-18,Ujjain
+23-19,Shajapur
+23-20,Dewas
+23-21,Dhar
+23-22,Indore
+23-25,Rajgarh
+23-47,Jhabua
+23-48,Alirajpur
+23-52,Agar Malwa
+23-33,Katni
+23-34,Jabalpur
+23-35,Narsimhapur
+23-36,Dindori
+23-37,Mandla
+23-38,Chhindwara
+23-39,Seoni
+23-40,Balaghat
+23-23,Khargone (West Nimar)
+23-24,Barwani
+23-30,Betul
+23-31,Harda
+23-32,Narmadapuram
+23-49,Khandwa (East Nimar)
+23-50,Burhanpur
+23-1,Sheopur
+23-2,Morena
+23-3,Bhind
+23-4,Gwalior
+23-5,Datia
+23-6,Shivpuri
+23-41,Guna
+23-42,Ashoknagar
+27-21,Thane
+27-22,Mumbai Suburban
+27-23,Mumbai
+27-24,Raigad
+27-32,Ratnagiri
+27-33,Sindhudurg
+27-36,Palghar
+27-25,Pune
+27-26,Ahmednagar
+27-30,Solapur
+27-31,Satara
+27-34,Kolhapur
+27-35,Sangli
+27-1,Nandurbar
+27-2,Dhule
+27-3,Jalgaon
+27-20,Nashik
+27-15,Nanded
+27-16,Hingoli
+27-17,Parbhani
+27-18,Jalna
+27-19,Chhatrapati Sambhajinagar
+27-27,Beed
+27-28,Latur
+27-29,Dharashiv
+27-4,Buldhana
+27-5,Akola
+27-6,Washim
+27-7,Amravati
+27-8,Wardha
+27-9,Nagpur
+27-14,Yavatmal
+27-10,Bhandara
+27-11,Gondia
+27-12,Gadchiroli
+27-13,Chandrapur
+14-4,Bishnupur
+14-5,Thoubal
+14-6,Imphal West
+14-7,Imphal East
+14-10,Jiribam
+14-13,Kakching
+14-1,Senapati
+14-2,Tamenglong
+14-3,Churachandpur
+14-8,Ukhrul
+14-9,Chandel
+14-11,Kangpokpi
+14-12,Tengnoupal
+17-1,West Garo Hills
+17-2,East Garo Hills
+17-3,South Garo Hills
+17-4,West Khasi Hills
+17-5,Ribhoi
+17-6,East Khasi Hills
+17-8,North Garo Hills
+17-9,South West Garo Hills
+17-10,South West Khasi Hills
+17-11,West Jaintia Hills
+17-12,East Jaintia Hills
+17-13,Eastern West Khasi Hills
+15-1,Mamit
+15-2,Kolasib
+15-3,Aizwal
+15-4,Champhai
+15-5,Serchhip
+15-6,Lunglei
+15-7,Lawngtlai
+15-8,Saiha
+13-1,Mon
+13-2,Mokokchung
+13-3,Zunheboto
+13-4,Wokha
+13-5,Dimapur
+13-6,Phek
+13-7,Tuensang
+13-8,Longleng
+13-9,Kiphire
+13-10,Kohima
+13-11,Peren
+13-12,Niuland
+13-13,Chumukedima
+21-8,Baleshwar
+21-9,Bhadrak
+21-10,Kendrapara
+21-11,Jagatsinghapur
+21-12,Cuttack
+21-13,Jajapur
+21-16,Nayagarh
+21-17,Khordha
+21-18,Puri
+21-19,Ganjam
+21-20,Gajapati
+21-21,Kandhamal
+21-22,Boudh
+21-23,Subarnapur
+21-24,Balangir
+21-25,Nuapada
+21-26,Kalahandi
+21-27,Rayagada
+21-28,Nabarangpur
+21-29,Koraput
+21-30,Malkangiri
+21-1,Bargarh
+21-2,Jharsuguda
+21-3,Sambalpur
+21-4,Deogarh
+21-5,Sundargarh
+21-6,Kendujhar
+21-7,Mayurbhanj
+21-14,Dhenkanal
+21-15,Anugul
+34-1,Yanam
+34-2,Puducherry
+34-3,Mahe
+34-4,Karaikal
+3-1,Gurdaspur
+3-2,Kapurthala
+3-3,Jalandhar
+3-4,Hoshiarpur
+3-5,Shahid Bhagat Singh Nagar
+3-15,Amritsar
+3-16,Tarn Taran
+3-17,Rupnagar
+3-18,Sahibzada Ajit Singh Nagar
+3-21,Pathankot
+3-6,Fatehgarh Sahib
+3-7,Ludhiana
+3-8,Moga
+3-9,Ferozepur
+3-10,Sri Muktsar Sahib
+3-11,Faridkot
+3-12,Bathinda
+3-13,Mansa
+3-14,Patiala
+3-19,Sangrur
+3-20,Barnala
+3-22,Fazilka
+8-3,Bikaner
+8-15,Jodhpur
+8-16,Jaisalmer
+8-17,Barmer
+8-18,Jalore
+8-19,Sirohi
+8-20,Pali
+8-6,Alwar
+8-7,Bharatpur
+8-8,Dholpur
+8-9,Karauli
+8-10,Sawai Madhopur
+8-11,Dausa
+8-12,Jaipur
+8-21,Ajmer
+8-22,Tonk
+8-24,Bhilwara
+8-25,Rajsamand
+8-26,Dungarpur
+8-27,Banswara
+8-32,Udaipur
+8-23,Bundi
+8-28,Chittorgarh
+8-29,Kota
+8-30,Baran
+8-31,Jhalawar
+8-33,Pratapgarh
+8-1,Sri Ganganagar
+8-2,Hanumangarh
+8-4,Churu
+8-5,Jhunjhunu
+8-13,Sikar
+8-14,Nagaur
+11-1,Mangan District
+11-2,Soreng District
+11-3,Namchi District
+11-4,Gangtok District
+11-5,Pakyong District
+11-6,Gyalshing District
+33-1,Thiruvallur
+33-2,Chennai
+33-3,Kancheepuram
+33-4,Vellore
+33-5,Tiruvannamalai
+33-6,Viluppuram
+33-16,Cuddalore
+33-33,Chengalpattu
+33-34,Kallakurichi
+33-35,Ranipet
+33-36,Tirupathur
+33-12,Karur
+33-13,Tiruchirappalli
+33-14,Perambalur
+33-15,Ariyalur
+33-17,Nagapattinam
+33-18,Thiruvarur
+33-19,Thanjavur
+33-20,Pudukkottai
+33-38,Mayiladuthurai
+33-11,Dindigul
+33-21,Sivaganga
+33-22,Madurai
+33-23,Theni
+33-24,Virudhunagar
+33-25,Ramanathapuram
+33-26,Thoothukudi
+33-27,Tirunelveli
+33-28,Kanniyakumari
+33-37,Tenkasi
+33-7,Salem
+33-8,Namakkal
+33-9,Erode
+33-10,The Nilgiris
+33-29,Dharmapuri
+33-30,Krishnagiri
+33-31,Coimbatore
+33-32,Tiruppur
+36-1,Adilabad
+36-2,Kumuram Bheem Asifabad
+36-3,Mancherial
+36-4,Nirmal
+36-5,Nizamabad
+36-15,Kamareddy
+36-16,Sangareddy
+36-17,Medak
+36-18,Siddipet
+36-21,Medchal-Malkajgiri
+36-22,Hyderabad
+36-23,Rangareddy
+36-24,Vikarabad
+36-25,Mahbubnagar
+36-26,Jogulamba Gadwal
+36-27,Wanaparthy
+36-28,Nagarkurnool
+36-33,Narayanpet
+36-6,Jagtial
+36-7,Peddapalli
+36-8,Jayashankar Bhupalpally
+36-9,Bhadradri Kothagudem
+36-10,Mahabubabad
+36-11,Warangal
+36-12,Hanamkonda
+36-13,Karimnagar
+36-14,Rajanna Sircilla
+36-19,Jangaon
+36-20,Yadadri Bhuvanagiri
+36-29,Nalgonda
+36-30,Suryapet
+36-31,Khammam
+36-32,Mulugu
+16-1,West Tripura
+16-2,South Tripura
+16-3,Dhalai
+16-4,North Tripura
+16-5,Unakoti
+16-6,Khowai
+16-7,Sepahijala
+16-8,Gomati
+5-1,Uttarkashi
+5-2,Chamoli
+5-3,Rudraprayag
+5-4,Tehri Garhwal
+5-5,Dehradun
+5-6,Pauri Garhwal
+5-7,Pithoragarh
+5-8,Bageshwar
+5-9,Almora
+5-10,Champawat
+5-11,Nainital
+5-12,Udham Singh Nagar
+5-13,Haridwar
+9-1,Saharanpur
+9-2,Muzaffarnagar
+9-3,Bijnor
+9-4,Moradabad
+9-5,Rampur
+9-72,Shamli
+9-74,Sambhal
+9-6,Amroha
+9-7,Meerut
+9-8,Baghpat
+9-9,Ghaziabad
+9-10,Gautam Buddha Nagar
+9-23,Sitapur
+9-24,Hardoi
+9-25,Unnao
+9-26,Lucknow
+9-27,Rae Bareli
+9-32,Kanpur Dehat
+9-33,Kanpur Nagar
+9-41,Fatehpur
+9-45,Bara Banki
+9-73,Hapur
+9-75,Amethi
+9-42,Pratapgarh
+9-43,Kaushambi
+9-44,Prayagraj
+9-46,Ayodhya
+9-47,Ambedkar Nagar
+9-48,Sultanpur
+9-49,Bahraich
+9-50,Shrawasti
+9-51,Balrampur
+9-52,Gonda
+9-53,Siddharthnagar
+9-54,Basti
+9-55,Sant Kabir Nagar
+9-56,Maharajganj
+9-57,Gorakhpur
+9-58,Kushinagar
+9-59,Deoria
+9-60,Azamgarh
+9-61,Mau
+9-62,Ballia
+9-63,Jaunpur
+9-64,Ghazipur
+9-65,Chandauli
+9-66,Varanasi
+9-67,Sant Ravidas Nagar (Bhadohi)
+9-68,Mirzapur
+9-69,Sonbhadra
+9-34,Jalaun
+9-35,Jhansi
+9-36,Lalitpur
+9-37,Hamirpur
+9-38,Mahoba
+9-39,Banda
+9-40,Chitrakoot
+9-11,Bulandshahr
+9-12,Aligarh
+9-13,Hathras
+9-14,Mathura
+9-15,Agra
+9-16,Firozabad
+9-17,Mainpuri
+9-18,Budaun
+9-19,Bareilly
+9-20,Pilibhit
+9-21,Shahjahanpur
+9-22,Kheri
+9-28,Farrukhabad
+9-29,Kannauj
+9-30,Etawah
+9-31,Auraiya
+9-70,Etah
+9-71,Kasganj
+19-1,Darjeeling
+19-2,Jalpaiguri
+19-3,Cooch Behar
+19-20,Alipurduar
+19-21,Kalimpong
+19-4,Uttar Dinajpur
+19-5,Dakshin Dinajpur
+19-6,Malda
+19-7,Murshidabad
+19-8,Birbhum
+19-10,Nadia
+19-11,North Twenty Four Parganas
+19-16,Kolkata
+19-17,South Twenty Four Parganas
+19-9,Purba Bardhaman
+19-12,Hooghly
+19-15,Howrah
+19-23,Paschim Bardhaman
+19-13,Bankura
+19-14,Purulia
+19-18,Paschim Medinipur
+19-19,Purba Medinipur
+19-22,Jhargram
