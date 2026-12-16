@@ -8,12 +8,12 @@ import csv
 import os
 
 try:
-    print('(=◉ᆽ◉=) :: checking if required libraries are installed...')
+    print('ฅ₍^•⩊ •マⳊ :: checking if required libraries are installed...')
     import pandas as pd
     import numpy as np
-    print('(=◉ᆽ◉=) :: required libraries present!')
+    print('ฅ₍^•⩊ •マⳊ :: required libraries present!')
 except ImportError as errd:
-    print(f'(=◉ᆽ◉=) :: Error -> {errd}')
+    print(f'ฅ₍^•⩊ •マⳊ :: Error -> {errd}')
     sys.exit()
 
 
@@ -145,7 +145,7 @@ def assign_idsandmore(df, level):
 
 # %%
 # Code block to take in TUS 2019 file location
-print('(=◉ᆽ◉=) :: please enter folder location here:')
+print('ฅ₍^•⩊ •マⳊ :: please enter folder location here:')
 
 filelocation = Path(input())
 
@@ -168,16 +168,16 @@ level5part3 = filelocation/"TUS106_L05_3.csv"
 # Code block to check file hashes
 
 if md5(level1)=='8b3672764c4f5930a32ebb6b129e510b' and md5(level2)=='d41ed7fddfb81d6469214b5b4f5e84bc' and md5(level3)=='31a054bde7a981d21ecb6156f183a5c3' and md5(level4)=='785ddfa45c9056d11b44b10e28314c62' and md5(level5part1)=='1bee3bb7261d538ee4e4841975764938' and md5(level5part2)=='284f21f3b52ca6ceb1ff686e281f01a7' and md5(level5part3)=='94da4d8787f719788ffeef9c8fbfbb60':
-    print('(=◉ᆽ◉=) :: files look good...')
+    print('ฅ₍^•⩊ •マⳊ :: files look good...')
 else:
-    print('(=◉ᆽ◉=) :: files do not look good! please download the files again and do not edit them!')
+    print('ฅ₍^•⩊ •マⳊ :: files do not look good! please download the files again and do not edit them!')
     sys.exit()
 
 
 # %%
 # Code block to process Lvl 1
 
-print("(=◉ᆽ◉=) :: starting to process data...")
+print("ฅ₍^•⩊ •マⳊ :: starting to process data...")
 
 lvl1customheaders = ['sch_id', 'fsu', 'sch', 'survey_yr', 'sector', 'state_first2dgtsofnssregion', 'region_lastdgtofnssregion', 'district', 'stratum', 'substratum', 'subround', 'fodsubregion', 'houshold_nmbr', 'level', 'filler', 'informant_srlno', 'infmnt_resp_code', 'srvy_code', 'sub_casualtycode', 'filler2', 'dateofsurvey', 'dateofdispatch', 'canvasstime', 'noofinvestigators', 'rmrksinblock7', 'rmrksinblock8', 'rmrkselsewhere', 'rmrkselsewhere2', 'filler3', 'nsc', 'mult']
 
@@ -200,7 +200,7 @@ nlevel1 = assign_idsandmore(nlevel1, 1)
 
 nlevel1 = nlevel1[['huid', 'sch_id', 'fsu', 'sch', 'survey_yr', 'sector', 'nssregion', 'district', 'stratum', 'substratum', 'subround', 'fodsubregion', 'houshold_nmbr', 'level', 'informant_srlno', 'infmnt_resp_code', 'srvy_code', 'sub_casualtycode', 'dateofsurvey', 'dateofdispatch', 'canvasstime', 'noofinvestigators', 'rmrksinblock7', 'rmrksinblock8', 'rmrkselsewhere', 'rmrkselsewhere2', 'nsc', 'mult']]
 
-print("(=◉ᆽ◉=) :: dataset 1/5 done")
+print("ฅ₍^•⩊ •マⳊ :: dataset 1/5 done")
 
 
 # %%
@@ -221,7 +221,7 @@ nlevel2 = assign_idsandmore(nlevel2, 2)
 
 nlevel2 = nlevel2[['huid', 'puid', 'sch_id', 'fsu', 'sch', 'survey_yr', 'sector', 'nssregion', 'district', 'stratum', 'substratum', 'subround', 'fodsubregion', 'houshold_nmbr', 'level', 'hhmember_nmbr', 'relationtohead', 'sex', 'age', 'maritalstatus', 'max_edu', 'upa_code', 'nic2008code', 'nsc', 'mult']]
 
-print("(=◉ᆽ◉=) :: dataset 2/5 done")
+print("ฅ₍^•⩊ •マⳊ :: dataset 2/5 done")
 
 
 # %%
@@ -242,7 +242,7 @@ nlevel3 = assign_idsandmore(nlevel3, 3)
 
 nlevel3 = nlevel3[['huid', 'sch_id', 'fsu', 'sch', 'survey_yr', 'sector', 'nssregion', 'district', 'stratum', 'substratum', 'subround', 'fodsubregion', 'houshold_nmbr', 'level', 'hhsize', 'relig', 'castegrp', 'landpossd', 'A_usualmnexp', 'B_impvalmnhomstck', 'C_impvalmninknd', 'D_annuexpondurbls', 'A+B+C+D/12_mnthlyexp', 'primsrc_cookng', 'primsrc_lgtng', 'type_washgfclth', 'type_swpngfflr', 'type_strctrdwlng', 'any5yrplusneedbutnospzcare', 'nsc', 'mult']]
 
-print("(=◉ᆽ◉=) :: dataset 3/5 done")
+print("ฅ₍^•⩊ •マⳊ :: dataset 3/5 done")
 
 
 # %%
@@ -265,7 +265,7 @@ nlevel4 = assign_idsandmore(nlevel4, 4)
 
 nlevel4 = nlevel4[['huid', 'puid', 'sch_id', 'fsu', 'sch', 'survey_yr', 'sector', 'nssregion', 'district', 'stratum', 'substratum', 'subround', 'fodsubregion', 'houshold_nmbr', 'level', 'hhmember_nmbr', 'age', 'relationtoinformnt', 'dayofweek', 'typeofday', 'mbr_resp_code', 'nsc', 'mult']]
 
-print("(=◉ᆽ◉=) :: dataset 4/5 done")
+print("ฅ₍^•⩊ •マⳊ :: dataset 4/5 done")
 
 
 # %%
@@ -325,7 +325,7 @@ widenlevel5['activity_duration'] = getduration(widenlevel5)
 
 widenlevel5 = widenlevel5[['huid', 'puid', 'sch_id', 'fsu', 'sch', 'survey_yr', 'sector', 'nssregion', 'district', 'stratum', 'substratum', 'subround', 'fodsubregion', 'houshold_nmbr', 'level', 'hhmember_nmbr', 'age', 'time_from', 'time_to', 'activity_duration', 'wthr_multactvty', 'wthr_simltnactvty', 'actvtycode_1', 'actvtycode_2', 'actvtycode_3', 'wthr_majoractvty_1', 'wthr_majoractvty_2', 'wthr_majoractvty_3', 'actvtylocation_1', 'actvtylocation_2', 'actvtylocation_3', 'paidornot_1', 'paidornot_2', 'paidornot_3', 'entrptype_1', 'entrptype_2', 'entrptype_3', 'nsc', 'mult']]
 
-print("(=◉ᆽ◉=) :: dataset 5/5 done")
+print("ฅ₍^•⩊ •マⳊ :: dataset 5/5 done")
 
 
 # %%
@@ -333,18 +333,18 @@ print("(=◉ᆽ◉=) :: dataset 5/5 done")
 
 try:
     os.mkdir(filelocation/'Processed TUS 2019 files')
-    print('(=◉ᆽ◉=) :: creating folder and saving files...')
+    print('ฅ₍^•⩊ •マⳊ :: creating folder and saving files...')
     nlevel1.to_csv(filelocation/'Processed TUS 2019 files'/'level1.csv', index=False)
     nlevel2.to_csv(filelocation/'Processed TUS 2019 files'/'level2.csv', index=False)
     nlevel3.to_csv(filelocation/'Processed TUS 2019 files'/'level3.csv', index=False)
     nlevel4.to_csv(filelocation/'Processed TUS 2019 files'/'level4.csv', index=False)
     widenlevel5.to_csv(filelocation/'Processed TUS 2019 files'/'level5.csv', index=False)
-    print('(=◉ᆽ◉=) :: all done!')
+    print('ฅ₍^•⩊ •マⳊ :: all done!')
 except PermissionError:
-    print('(=◉ᆽ◉=) :: permission denied by system to create folder to save files')
+    print('ฅ₍^•⩊ •マⳊ :: permission denied by system to create folder to save files')
     sys.exit()
 except Exception as e:
-    print(f'(=◉ᆽ◉=) :: an error occurred while saving output: {e}')
+    print(f'ฅ₍^•⩊ •マⳊ :: an error occurred while saving output: {e}')
     sys.exit()
 
 

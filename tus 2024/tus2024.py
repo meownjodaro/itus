@@ -7,12 +7,12 @@ import hashlib
 import os
 
 try:
-    print('(=◉ᆽ◉=) :: checking if required libraries are installed...')
+    print('ฅ₍^•⩊ •マⳊ :: checking if required libraries are installed...')
     import pandas as pd
     import numpy as np
-    print('(=◉ᆽ◉=) :: required libraries present!')
+    print('ฅ₍^•⩊ •マⳊ :: required libraries present!')
 except ImportError as errd:
-    print(f'(=◉ᆽ◉=) :: Error -> {errd}')
+    print(f'ฅ₍^•⩊ •マⳊ :: Error -> {errd}')
     sys.exit()
 
 
@@ -92,7 +92,7 @@ def dfcheck(df):
 
 # %%
 # Code block to take in TUS 2024 file location, read the files, and check files hashes
-print('(=◉ᆽ◉=) :: please enter folder location here:')
+print('ฅ₍^•⩊ •マⳊ :: please enter folder location here:')
 
 filelocation = Path(input())
 
@@ -102,22 +102,22 @@ try:
     rawdates = pd.read_csv(filelocation/"TUS24DOS_DDMMYYYY.TXT", header=None)
 
     if dfcheck(rawhh)=='07d501794a3c7f6fd7f8dababd871df2e18e4f0a' and dfcheck(rawper)=='2d8b6007b312af3b76514e90a256cf219fe1484a' and dfcheck(rawdates)=='a5224b6b0013de2b281379a0a3b9859c4419e67b':
-        print('(=◉ᆽ◉=) :: files look good...')
+        print('ฅ₍^•⩊ •マⳊ :: files look good...')
         rawdates.columns = ['datestring']
 
     else:
-        print('(=◉ᆽ◉=) :: files do not look good! please download the files again and do not edit them!')
+        print('ฅ₍^•⩊ •マⳊ :: files do not look good! please download the files again and do not edit them!')
         sys.exit()
 
 except Exception as errd: 
-    print(f'(=◉ᆽ◉=) :: failed to read files: {errd}')
+    print(f'ฅ₍^•⩊ •マⳊ :: failed to read files: {errd}')
     sys.exit()
 
 
 # %%
 # Code block to process household level data and dates
 
-print("(=◉ᆽ◉=) :: starting to process data...")
+print("ฅ₍^•⩊ •マⳊ :: starting to process data...")
 
 # Creating an empty dataframe and assigning columns from the household level data to it
 #region
@@ -199,7 +199,7 @@ nhhdata['fodsubregion'] = mod_fodsubregion(nhhdata)
 
 nhhdata = nhhdata[['huid', 'sch_id', 'fsu', 'sch', 'survey_yr', 'sector', 'nssregion', 'district', 'stratum', 'substratum', 'subround', 'fodsubregion', 'houshold_nmbr', 'informant_srlno', 'infmnt_resp_code', 'srvy_code', 'sub_casualtycode', 'dateofsurvey', 'hhsize', 'relig', 'castegrp', 'landpossd', 'A_usualmnexp', 'B_impvalmnhomstck', 'C_impvalmninknd', 'D_annuexponcloth', 'E_annuexpondurbls', 'A+B+C+(D+E/12)_mnthlyexp', 'primsrc_cookng', 'primsrc_lgtng', 'type_washgfclth', 'type_swpngfflr', 'type_dwlng', 'type_strctrdwlng', 'any5yrplusneedspzcare', '5yrplusspzcareavlbl', 'canvasstime', 'nsc', 'mult']]
 
-print("(=◉ᆽ◉=) :: dataset 1/2 done")
+print("ฅ₍^•⩊ •マⳊ :: dataset 1/2 done")
 
 
 # %%
@@ -303,7 +303,7 @@ del nppdata
 
 widenppdata = widenppdata[['huid', 'puid', 'sch_id', 'fsu', 'sch', 'survey_yr', 'sector', 'nssregion', 'district', 'stratum', 'substratum', 'subround', 'fodsubregion', 'houshold_nmbr', 'hhmember_nmbr', 'relationtohead', 'sex', 'age', 'maritalstatus', 'max_edu', 'upa_code', 'nic2008code', 'informant_srlno', 'informnt_sex', 'dayofweek', 'typeofday', 'mbr_resp_code', 'time_from', 'time_to', 'activity_duration', 'wthr_multactvty', 'wthr_simltnactvty', 'actvtycode_1', 'actvtycode_2', 'actvtycode_3', 'wthr_majoractvty_1', 'wthr_majoractvty_2', 'wthr_majoractvty_3', 'actvtylocation_1', 'actvtylocation_2', 'actvtylocation_3', 'paidornot_1', 'paidornot_2', 'paidornot_3', 'entrptype_1', 'entrptype_2', 'entrptype_3', 'nsc', 'mult']]
 
-print("(=◉ᆽ◉=) :: dataset 2/2 done")
+print("ฅ₍^•⩊ •マⳊ :: dataset 2/2 done")
 
 
 # %%
@@ -311,15 +311,15 @@ print("(=◉ᆽ◉=) :: dataset 2/2 done")
 
 try:
     os.mkdir(filelocation/'Processed TUS 2024 files')
-    print('(=◉ᆽ◉=) :: creating folder and saving files...')
+    print('ฅ₍^•⩊ •マⳊ :: creating folder and saving files...')
     nhhdata.to_csv(filelocation/'Processed TUS 2024 files'/'householdleveldata.csv', index=False)
     widenppdata.to_csv(filelocation/'Processed TUS 2024 files'/'personleveldata.csv', index=False)
-    print('(=◉ᆽ◉=) :: all done!')
+    print('ฅ₍^•⩊ •マⳊ :: all done!')
 except PermissionError:
-    print('(=◉ᆽ◉=) :: permission denied by system to create folder to save files')
+    print('ฅ₍^•⩊ •マⳊ :: permission denied by system to create folder to save files')
     sys.exit()
 except Exception as e:
-    print(f'(=◉ᆽ◉=) :: an error occurred while saving output: {e}')
+    print(f'ฅ₍^•⩊ •マⳊ :: an error occurred while saving output: {e}')
     sys.exit()
 
 
